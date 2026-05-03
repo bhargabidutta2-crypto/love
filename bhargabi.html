@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Bhargabi ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    color: white;
+}
+
+/* Big blinking heart */
+.heart {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(5);
+    opacity: 0.1;
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+    0%,100% { opacity: 0.1; transform: translate(-50%, -50%) scale(5); }
+    50% { opacity: 0.3; transform: translate(-50%, -50%) scale(5.3); }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+    margin-top: 20vh;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.no {
+    background: #333;
+    color: white;
+    position: absolute;
+}
+
+/* Teddy animation */
+.teddy {
+    font-size: 80px;
+    animation: dance 0.8s infinite alternate;
+}
+
+@keyframes dance {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(10deg); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="heart">❤️</div>
+
+<div class="container" id="screen">
+    <h1>Are you bored Bhargabi? 😏</h1>
+    <button class="yes" onclick="nextStep(1)">Next ➡️</button>
+</div>
+
+<script>
+
+function nextStep(step) {
+    const screen = document.getElementById("screen");
+
+    if(step === 1){
+        screen.innerHTML = `
+        <h1>Let me confess something to you... ❤️</h1>
+        <button class="yes" onclick="nextStep(2)">Continue ➡️</button>
+        `;
+    }
+
+    else if(step === 2){
+        screen.innerHTML = `
+        <h1>Bhargabi, please respond to my answer 🥺</h1>
+        <button class="yes" onclick="nextStep(3)">Yes my jaan 💖</button>
+        `;
+    }
+
+    else if(step === 3){
+        screen.innerHTML = `
+        <h1>I LOVE YOU BHARGABI ❤️</h1>
+        <button class="yes" onclick="nextStep(4)">Yes my babe 😍</button>
+        <button class="no" id="noBtn">No 💔</button>
+        `;
+        moveButton();
+    }
+
+    else if(step === 4){
+        screen.innerHTML = `
+        <h1>Will you marry me? 💍🥺</h1>
+        <button class="yes" onclick="nextStep(5)">Yes 💖</button>
+        <button class="no" id="noBtn">No 😭</button>
+        `;
+        moveButton();
+    }
+
+    else if(step === 5){
+        screen.innerHTML = `
+        <h1>YAYYY!!! ❤️🎉</h1>
+        <div class="teddy">🧸</div>
+        <h2>Your teddy is dancing for you 💃</h2>
+        `;
+    }
+}
+
+/* Moving NO button */
+function moveButton(){
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+}
+
+</script>
+
+</body>
+</html>
